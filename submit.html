@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit-Checker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="checker.css">
+</head>
+<body class="checker-page">
+  <header class="checker-header">
+      <nav class="container checker-navbar" aria-label="Main navigation">
+          <a href="index.html" class="checker-brand">
+              SubmitSafe<span>.</span>
+          </a>
+
+      <ul class="nav nav-pills checker-links">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Index</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="submit.html">Submit Assessment</a>
+        </li>
+      </ul>
+      </nav>
+  </header>
+
+<main class="container checker-layout">
+
+    <!-- LEFT: Introduction -->
+    <section class="checker-hero">
+
+        <span class="checker-eyebrow">
+            SMARTER SUBMISSIONS START HERE
+        </span>
+
+        <h1>
+            Every detail matters.
+            <span>Make yours count.</span>
+        </h1>
+
+        <p>
+            Verify your document and catch potential
+            mistakes before submitting.
+        </p>
+
+        
+        <!-- Decorative 3D Document -->
+        <div class="document-stage" aria-hidden="true">
+
+            <div class="document-float">
+
+                <div class="document-tilt">
+
+                    <div class="document-card">
+                        <div class="doc-fold"></div>
+
+                        <div class="doc-title">
+                            ASSIGNMENT
+                        </div>
+
+                        <div class="doc-line"></div>
+                        <div class="doc-line"></div>
+                        <div class="doc-line short"></div>
+                        <div class="doc-line"></div>
+                        <div class="doc-line medium"></div>
+
+                        <div class="doc-chip">
+                            PDF / DOCX
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- RIGHT: Existing Assignment Checker -->
+    <section class="checker-panel">
+
+        <h2>Assignment Checker</h2>
+
+        <p>
+            Check your file, review suspicious text,
+            and compare a revised assignment using the same rules.
+        </p>
+
+    <p id="workflowNotice" class="workflow-notice" role="status"></p>
+
+    
+    <div class="mb-3">
+      <label for="maxFileSize" class="form-label">
+          Maximum file size allowed by teacher (MB)
+      </label>
+
+      <input
+          type="number"
+          class="form-control"
+          id="maxFileSize"
+          min="0.01"
+          step="any"
+          placeholder="Example: 5"
+          required
+      >
+    </div>
+
+    <div class="input-group mb-3">
+    <input type="file" class="form-control" id="assignment" accept=".pdf,.docx" aria-label="Assignment PDF or DOCX file">
+    <label class="input-group-text" for="assignment">Upload</label>
+    </div>
+    <button type="button" class="btn-solid theme-accent" id="checkBtn">Check your Assignment</button>
+    <p class="mt-3 checker-help">Documents are read in your browser and are not uploaded. PDF: up to 100 MiB and 100 pages. DOCX: up to 20 MiB. Content inspection has additional safety limits and reports incomplete coverage.</p>
+    <div id="result" class="mt-3" role="status" aria-live="polite"></div>
+    <div id="documentInfo" class="mt-3" style="white-space: pre-line;"></div>
+  
+    </section>
+  </main>
+
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.2/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.13.0/mammoth.browser.min.js"></script>
+<script type="module" src="submit.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="document-effects.js" defer></script>
+
+</body>
+</html>

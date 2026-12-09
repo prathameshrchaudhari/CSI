@@ -1,0 +1,360 @@
+.checker-page {
+    background-color: #09090b;
+    color: #f5f5f7;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+}
+
+
+/* Apple Dark Navigation */
+
+.checker-header {
+    background: rgba(12, 12, 16, 0.85);
+    border-bottom: 1px solid #27272a;
+    backdrop-filter: blur(16px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.checker-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 75px;
+    flex-wrap: wrap;
+}
+
+.checker-brand {
+    color: #f5f5f7;
+    text-decoration: none;
+    font-size: 1.4rem;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+}
+
+.checker-brand span {
+    color: #a5b4fc;
+}
+
+.checker-links {
+    background: transparent;
+    gap: 0.4rem;
+}
+
+.checker-links .nav-link {
+    color: #a1a1aa;
+    border-radius: 999px;
+    padding: 0.6rem 1rem;
+    transition: background 0.2s, color 0.2s;
+}
+
+.checker-links .nav-link:hover {
+    background: #27272a;
+    color: white;
+}
+
+.checker-links .nav-link.active {
+    background: #34345e;
+    color: #ffffff;
+}
+
+/* Fix dark theme text visibility */
+
+.checker-page .form-label {
+    color: #e5e7eb;
+}
+
+/* Responsive navbar */
+
+@media (max-width: 600px) {
+    .checker-navbar {
+        justify-content: center;
+        padding: 1rem 0;
+    }
+
+    .checker-brand {
+        width: 100%;
+        text-align: center;
+    }
+
+    .checker-links {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+/* ---------------------------------
+   MAIN TWO-COLUMN LAYOUT
+---------------------------------- */
+
+.checker-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+
+    min-height: calc(100vh - 80px);
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+
+/* ---------------------------------
+   LEFT HERO SECTION
+---------------------------------- */
+
+.checker-eyebrow {
+    display: inline-block;
+    color: #a5b4fc;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    margin-bottom: 1.5rem;
+}
+
+.checker-hero h1 {
+    color: #f5f5f7;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 750;
+    letter-spacing: -0.05em;
+    line-height: 1.1;
+}
+
+.checker-hero h1 span {
+    display: block;
+    color: #a1a1aa;
+}
+
+.checker-hero p {
+    color: #a1a1aa;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 480px;
+    margin-top: 1.5rem;
+}
+
+/* RIGHT ASSESSMENT PANEL */
+
+.checker-panel {
+    min-width: 0;
+    background: #18181f;
+    border: 1px solid #353540;
+    border-radius: 24px;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+}
+
+.checker-panel h2 {
+    color: #f5f5f7;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.checker-panel p {
+    color: #a1a1aa;
+    margin-bottom: 1.5rem;
+}
+
+.checker-panel .form-label {
+    color: #e5e7eb;
+}
+
+.checker-panel .form-control {
+    min-width: 0;
+    background: #101016;
+    color: #f5f5f7;
+    border: 1px solid #444450;
+    border-radius: 10px;
+}
+
+.checker-panel .form-control:focus {
+    border-color: #a5b4fc;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.checker-panel .input-group-text {
+    background: #292934;
+    color: #f5f5f7;
+    border-color: #444450;
+}
+
+#checkBtn {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 12px;
+    font-weight: 650;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .checker-layout {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 3rem;
+        gap: 2.5rem;
+    }
+
+    .checker-hero {
+        text-align: center;
+    }
+
+    .checker-hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+}
+
+
+/* 3D DOCUMENT ILLUSTRATION */
+
+/* Area containing the document */
+
+.document-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 450px;
+    height: 300px;
+    margin: 2rem auto 0;
+    perspective: 900px;
+    border-radius: 24px;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(99, 102, 241, 0.17),
+        transparent 72%
+    );
+}
+
+/* Layer 1: Automatic floating */
+
+.document-float {
+    animation: floatDocument 5s ease-in-out infinite;
+    transform-style: preserve-3d;
+}
+
+@keyframes floatDocument {
+    0%, 100% {
+        transform: translateY(8px);
+    }
+
+    50% {
+        transform: translateY(-13px);
+    }
+}
+
+/* Layer 2: Mouse-controlled rotation */
+
+.document-tilt {
+    --tilt-x: 8deg;
+    --tilt-y: -12deg;
+
+    transform:
+        rotateX(var(--tilt-x))
+        rotateY(var(--tilt-y));
+
+    transform-style: preserve-3d;
+    transition: transform 0.2s ease-out;
+}
+
+/* Actual paper appearance */
+
+.document-card {
+    position: relative;
+    width: 185px;
+    height: 235px;
+    padding: 28px 22px;
+    border-radius: 12px;
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #dce4f4
+    );
+    border: 1px solid #ffffff;
+    box-shadow:
+        15px 25px 55px rgba(0, 0, 0, 0.45),
+        0 0 45px rgba(99, 102, 241, 0.15);
+    color: #202337;
+    backface-visibility: hidden;
+}
+
+/* Folded paper corner */
+
+.doc-fold {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+
+    border-top: 30px solid #bac6e0;
+    border-left: 30px solid transparent;
+}
+
+/* Document contents */
+
+.doc-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    margin-bottom: 25px;
+}
+
+.doc-line {
+    width: 100%;
+    height: 7px;
+    margin-bottom: 13px;
+    border-radius: 5px;
+    background: #a8b6d0;
+}
+
+.doc-line.short {
+    width: 55%;
+}
+
+.doc-line.medium {
+    width: 75%;
+}
+
+.doc-chip {
+    position: absolute;
+    bottom: 20px;
+    left: 22px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #d6d8ff;
+    color: #4338ca;
+    font-size: 0.7rem;
+    font-weight: 700;
+
+    transform: translateZ(20px);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .document-float {
+        animation: none;
+    }
+
+    .document-tilt {
+        transition: none;
+        transform: none;
+    }
+}
+
+#checkBtn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Rule and privacy explanations use the existing form layout. */
+.workflow-notice { padding: 1rem; border: 1px solid #454553; border-radius: 12px; color: #d4d4df; line-height: 1.65; overflow-wrap: anywhere; }
+.checker-help { color: #b8b8c5; line-height: 1.65; }
+#maxFileSize:read-only { background: #252530; color: #e4e4ec; cursor: default; }
+

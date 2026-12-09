@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="checker.css">
+    <link rel="stylesheet" href="results.css">
+</head>
+
+<body class="checker-page results-page">
+
+    <!-- NAVIGATION -->
+    <header class="checker-header">
+        <nav class="container checker-navbar"
+             aria-label="Main navigation">
+
+            <a href="index.html" class="checker-brand">
+                SubmitSafe<span>.</span>
+            </a>
+
+            <ul class="nav nav-pills checker-links">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="submit.html" class="nav-link">
+                        Submit
+                    </a>
+                </li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <!-- MAIN RESULTS AREA -->
+    <main class="container results-layout">
+
+        <div class="results-intro">
+            <span class="results-eyebrow">
+                DOCUMENT ASSESSMENT
+            </span>
+
+            <h1>Your assessment report.</h1>
+
+            <p id="reportSubtitle">
+                Your document analysis will appear here
+                after completing an assessment.
+            </p>
+        </div>
+
+        <!-- SUMMARY -->
+        <section aria-label="Assessment summary">
+
+            <div class="results-stats">
+
+                <article class="result-stat stat-pass">
+                    <span id="passedCount">—</span>
+                    <p>Passed</p>
+                </article>
+
+                <article class="result-stat stat-fail">
+                    <span id="failedCount">—</span>
+                    <p>Failed</p>
+                </article>
+
+                <article class="result-stat stat-review">
+                    <span id="reviewCount">—</span>
+                    <p>Needs Review</p>
+                </article>
+
+            </div>
+        </section>
+
+        <p id="requirementsSummary" class="results-muted"></p>
+        <p class="results-muted">The totals include file checks and text findings. REVIEW means you should check it yourself; it may be intentional.</p>
+
+        <!-- Validation and practical next steps -->
+        <div class="results-grid">
+
+            <section class="results-card"
+                     aria-labelledby="validationHeading">
+
+                <h2 id="validationHeading">
+                    Detailed Validation
+                </h2>
+
+                <p class="results-muted" id="reportFileName">
+                    No document assessed yet.
+                </p>
+
+                <!-- Later filled using JavaScript -->
+                <div id="checksList" aria-live="polite">
+                    <p class="results-empty">
+                        No validation results available.
+                        Please check an assignment first.
+                    </p>
+                </div>
+
+                <a href="submit.html" class="results-back">
+                    Start a new assessment
+                </a>
+
+            </section>
+
+            <aside class="results-card fix-card"
+                   aria-labelledby="fixHeading">
+
+                <h2 id="fixHeading">Smart Fix Center</h2>
+
+                <p class="results-muted">
+                    What to check next and how to improve it.
+                    Make any changes in your own document, then upload the revised copy.
+                </p>
+
+                <div id="smartFixCenter">
+                    <p class="results-empty">
+                        Check an assignment to see recommendations here.
+                    </p>
+                </div>
+
+            </aside>
+
+        </div>
+
+        <section class="results-card feature-section" aria-labelledby="inspectorHeading">
+            <h2 id="inspectorHeading">Smart Content Inspector</h2>
+            <p id="inspectionSummary" class="results-muted" role="status">Supported text patterns will appear after an assessment.</p>
+            <p class="results-muted">The yellow highlight shows the words to check. Locations use PDF pages or paragraphs from the Word text. A section name is shown when we recognise its heading. Open “Show earlier copy” or the other comparison link if you want to see both passages.</p>
+            <p class="results-muted">These notes point out possible issues. They do not grade your work or decide whether your facts are correct.</p>
+            <div id="contentFindings"></div>
+        </section>
+
+        <section class="results-card feature-section" aria-labelledby="comparisonHeading">
+            <h2 id="comparisonHeading">Before &amp; After Comparison</h2>
+            <p id="comparisonSummary" class="results-muted" role="status">Check an original assignment first.</p>
+            <div id="comparisonFiles" class="comparison-files" hidden></div>
+            <p class="results-muted">Each finding appears in one group below. “No longer found” means that flag was absent in the checked text; read your revised file once more before submitting. A REVIEW label still means you decide whether a change is needed.</p>
+            <div class="assessment-actions">
+                <a id="reviseLink" href="submit.html?mode=revision" class="results-back" hidden>Upload revised assignment</a>
+                <a href="submit.html" class="results-back">Start a new assessment</a>
+            </div>
+            <div id="comparisonGroups" class="comparison-grid"></div>
+        </section>
+
+    </main>
+
+
+    <script type="module" src="results.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
